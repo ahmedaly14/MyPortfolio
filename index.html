@@ -73,13 +73,15 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
 .reg-mark.bl{bottom:18px;left:18px;border-bottom:1px solid var(--cyan);border-left:1px solid var(--cyan);}
 .reg-mark.br{bottom:18px;right:18px;border-bottom:1px solid var(--cyan);border-right:1px solid var(--cyan);}
 
-.depth-gauge{position:fixed;left:22px;top:50%;transform:translateY(-50%);height:64vh;width:60px;z-index:15;pointer-events:none;}
+.depth-gauge{position:fixed;left:22px;top:50%;transform:translateY(-50%);height:64vh;width:60px;z-index:15;pointer-events:none;opacity:0.75;}
 .depth-gauge .rail{position:absolute;left:6px;top:0;bottom:0;width:1px;background:linear-gradient(var(--cyan),transparent 95%);opacity:0.35;}
-.depth-tick{position:absolute;left:0;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.04em;white-space:nowrap;}
-.depth-tick::before{content:'';width:6px;height:1px;background:var(--cyan);opacity:0.5;}
+.depth-tick{position:absolute;left:0;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:0;color:var(--muted);letter-spacing:0.04em;white-space:nowrap;}
+/* labels only where the left gutter is wide enough to hold them clear of the content column */
+@media(min-width:1400px){ .depth-tick{font-size:9px;} }
+.depth-tick::before{content:'';width:6px;height:1px;background:var(--cyan);opacity:0.35;}
 .depth-marker{position:absolute;left:2px;width:9px;height:9px;border-radius:50%;background:var(--cyan);
   box-shadow:0 0 12px var(--cyan),0 0 24px rgba(80,150,255,0.6);transition:top .1s linear;}
-.depth-readout{position:absolute;left:16px;top:-8px;font-family:var(--mono);font-size:10px;color:var(--cyan);white-space:nowrap;}
+.depth-readout{position:absolute;left:16px;top:-8px;font-family:var(--mono);font-size:10px;color:var(--cyan);white-space:nowrap;opacity:0.8;}
 
 .progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--grad);z-index:200;transform:scaleX(0);transform-origin:0 50%;}
 
@@ -400,7 +402,7 @@ footer{position:relative;padding-top:60px;z-index:1;}
 .footer-note{font-family:var(--mono);font-size:12px;color:var(--muted);}
 
 /* ═════════ RESPONSIVE ═════════ */
-@media(max-width:1000px){ .depth-gauge{display:none;} }
+@media(max-width:1299px){ .depth-gauge{display:none;} }
 
 @media(max-width:900px){
   .hero-inner{grid-template-columns:1fr;gap:38px;}
@@ -1062,8 +1064,7 @@ const projects = [
       'Nine controllers and 55 endpoints across movies, TV shows, people, reviews, search, and per-user lists.',
       'Reviews with moderation rules — only the author, an admin, or a moderator can edit or delete — plus watchlists, favorites and watch history scoped to the authenticated user.',
       'JWT access tokens with rotating refresh tokens and role-based policies, and 23 xUnit test cases over the validators, a query handler, and the movie endpoints end to end.'],
-    tags:['ASP.NET Core','CQRS','EF Core','JWT'], url:'https://github.com/ahmedaly14/MoviesAPI',
-    live:'https://moviesapi-7856.onrender.com' },
+    tags:['ASP.NET Core','CQRS','EF Core','JWT'], url:'https://github.com/ahmedaly14/MoviesAPI' },
   { slug:'taskflow', name:'TaskFlow', metric:'26 endpoints · 4 projects',
     desc:'Full-stack task management system with real-time notifications.',
     points:['Split into Core, Infrastructure, API, and Web projects — a clean separation with no cross-layer dependencies.',
@@ -1130,11 +1131,8 @@ const modalBg = $('#modalBg'), modalBody = $('#modalBody');
 let lastFocus = null;
 function openModal(p) {
   lastFocus = document.activeElement;
-  const liveBtn = p.live
-    ? `<a class="btn btn-primary" href="${p.live}" target="_blank" rel="noopener">Live demo</a>`
-    : '';
   const codeBtn = p.url
-    ? `<a class="btn ${p.live ? 'btn-ghost' : 'btn-primary'}" href="${p.url}" target="_blank" rel="noopener">View on GitHub</a>`
+    ? `<a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">View on GitHub</a>`
     : `<span class="proj-metric" style="display:inline-flex;align-items:center;margin:0;">${p.privateNote || 'Client project · code kept private'}</span>`;
   modalBody.innerHTML = `
     <button class="modal-close" data-close aria-label="Close">✕</button>
@@ -1142,7 +1140,7 @@ function openModal(p) {
     <div class="proj-metric" style="--i:1">${p.metric}</div>
     <ul>${p.points.map((pt, i) => `<li style="--i:${i + 2}">${pt}</li>`).join('')}</ul>
     <div class="tags">${p.tags.map((t, i) => `<span style="--i:${i + 3}">${t}</span>`).join('')}</div>
-    <div class="modal-cta" style="--i:6">${liveBtn}${codeBtn}<a class="btn btn-ghost" href="#contact" data-close>Discuss this project</a></div>`;
+    <div class="modal-cta" style="--i:6">${codeBtn}<a class="btn btn-ghost" href="#contact" data-close>Discuss this project</a></div>`;
   modalBg.classList.add('show'); document.body.classList.add('modal-open'); setPause('modal', true);
   $('.modal-close', modalBody).focus();
 }
