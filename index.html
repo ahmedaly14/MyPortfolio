@@ -14,7 +14,7 @@
 <style>
 :root{
   --bg:#04070d; --bg-2:#060b16; --panel:rgba(255,255,255,0.045); --panel-solid:#07101f;
-  --border:rgba(90,150,255,0.2); --white:#eef3fb; --muted:#7584a0;
+  --border:rgba(90,150,255,0.2); --white:#eef3fb; --muted:#9fafca;
   --blue:#1f6feb; --purple:#3b7dff; --cyan:#7db8ff;
   --grad: linear-gradient(120deg,var(--blue),var(--purple) 55%,var(--cyan));
   --display:'Sora',sans-serif; --body:'Manrope',sans-serif; --mono:'JetBrains Mono',monospace;
@@ -212,7 +212,7 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
 .id-role{color:var(--muted);font-size:13.5px;margin-bottom:20px;}
 .id-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 .id-stat b{display:block;font-family:var(--display);font-size:22px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.id-stat>span{font-size:11.5px;color:var(--muted);}
+.id-stat>span{font-size:12px;color:var(--muted);}
 .id-stat b span{font-variant-numeric:tabular-nums;}
 .title-block{display:flex;justify-content:space-between;gap:8px;margin-top:22px;padding-top:16px;border-top:1px dashed var(--border);
   font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase;flex-wrap:wrap;}
@@ -239,7 +239,7 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
 .about-visual::after{content:'';position:absolute;left:0;right:0;top:-40%;height:40%;pointer-events:none;background:linear-gradient(transparent,rgba(125,184,255,0.08),transparent);animation:scanline 6s linear infinite;}
 @keyframes scanline{to{top:120%;}}
 .about-visual .tag-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
-.about-visual .tag-cloud span{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);
+.about-visual .tag-cloud span{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);
   animation:orbitfade 6s ease-in-out infinite;animation-delay:calc(var(--i)*200ms);transition:color .25s,border-color .25s,transform .25s var(--ease);}
 .about-visual.in .tag-cloud span{animation:tagPop .6s var(--ease) backwards,orbitfade 6s ease-in-out infinite;animation-delay:calc(var(--i)*60ms + 300ms),calc(var(--i)*200ms);}
 .about-visual .tag-cloud span:hover{color:var(--white);border-color:var(--purple);transform:translateY(-3px);}
@@ -247,11 +247,6 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
 @keyframes tagPop{from{opacity:0;transform:scale(0.6) translateY(10px);}}
 .about-text p{color:var(--muted);font-size:15.5px;line-height:1.8;margin-bottom:18px;}
 .about-text strong{color:var(--white);font-weight:600;}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px;}
-.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px 18px;text-align:center;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s;}
-.stat-card:hover{transform:translateY(-5px);border-color:var(--purple);box-shadow:0 14px 40px rgba(31,111,235,0.18);}
-.stat-num{font-family:var(--display);font-weight:700;font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;}
-.stat-lbl{font-size:11.5px;color:var(--muted);margin-top:6px;}
 
 /* skills galaxy (orbiting) */
 .galaxy{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin:0 auto;}
@@ -279,7 +274,7 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
 .planet-tip b{color:var(--white);display:block;margin-bottom:6px;font-family:var(--display);font-size:13px;}
 @media (hover:hover){.galaxy:hover .orbit-spin,.galaxy:hover .planet{animation-play-state:paused;}}
 .galaxy.paused .orbit-spin,.galaxy.paused .planet{animation-play-state:paused;}
-.skill-detail{display:none;max-width:420px;margin:26px auto 0;text-align:center;font-size:13.5px;line-height:1.65;color:var(--muted);min-height:76px;
+.skill-detail{display:none;max-width:420px;margin:26px auto 0;text-align:center;font-size:14px;line-height:1.65;color:var(--muted);min-height:76px;
   background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;transition:border-color .3s;}
 .skill-detail b{display:block;color:var(--white);font-family:var(--display);font-size:14.5px;margin-bottom:4px;}
 .skill-detail.flash{animation:respIn .45s var(--ease);}
@@ -302,8 +297,8 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
 .proj-carousel-card>.proj-glow{position:absolute;z-index:0;}
 .proj-icon{width:46px;height:46px;border-radius:12px;background:var(--grad);margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;color:#04141f;flex-shrink:0;}
 .proj-name{font-family:var(--display);font-weight:700;font-size:17px;margin-bottom:10px;}
-.proj-desc{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:14px;flex:1;}
-.proj-metric{display:inline-block;align-self:flex-start;font-family:var(--mono);font-size:10.5px;color:var(--cyan);border:1px solid rgba(125,184,255,0.3);background:rgba(125,184,255,0.07);padding:4px 10px;border-radius:20px;margin-bottom:14px;}
+.proj-desc{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:14px;flex:1;}
+.proj-metric{display:inline-block;align-self:flex-start;font-family:var(--mono);font-size:11.5px;color:var(--cyan);border:1px solid rgba(125,184,255,0.3);background:rgba(125,184,255,0.07);padding:4px 10px;border-radius:20px;margin-bottom:14px;}
 .proj-open{font-size:12.5px;font-weight:600;color:var(--white);display:inline-flex;align-items:center;gap:6px;}
 .proj-open svg{width:13px;height:13px;transition:transform .3s var(--ease);}
 .proj-carousel-card:hover .proj-open svg{transform:translateX(4px);}
@@ -331,7 +326,7 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
 .modal-close:hover{border-color:var(--cyan);transform:rotate(90deg);}
 .modal h3{font-family:var(--display);font-size:24px;margin-bottom:14px;padding-right:44px;}
 .modal ul{list-style:none;margin:18px 0;display:flex;flex-direction:column;gap:10px;}
-.modal ul li{position:relative;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.6;}
+.modal ul li{position:relative;padding-left:20px;color:var(--muted);font-size:15px;line-height:1.6;}
 .modal ul li::before{content:'▸';position:absolute;left:0;color:var(--cyan);}
 .modal .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;}
 .modal .tags span{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);}
@@ -351,7 +346,7 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
 @keyframes dotPing{from{transform:scale(1);opacity:0.7;}to{transform:scale(2.6);opacity:0;}}
 .tl-date{font-family:var(--mono);font-size:11.5px;color:var(--cyan);letter-spacing:0.05em;margin-bottom:6px;}
 .tl-title{font-family:var(--display);font-weight:700;font-size:17px;margin-bottom:6px;}
-.tl-desc{color:var(--muted);font-size:14px;line-height:1.6;max-width:60ch;}
+.tl-desc{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:60ch;}
 
 /* certificates carousel */
 .cert-wrap{position:relative;height:280px;perspective:1400px;touch-action:pan-y;}
@@ -360,7 +355,7 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform 1s var(--ease),opacity 1s ease;}
 .cert-card .cert-icon{width:44px;height:44px;border-radius:12px;background:var(--grad);margin-bottom:16px;}
 .cert-card h4{font-family:var(--display);font-size:16px;margin-bottom:8px;}
-.cert-card p{color:var(--muted);font-size:12.5px;line-height:1.6;}
+.cert-card p{color:var(--muted);font-size:13.5px;line-height:1.6;}
 #certDots{margin-top:22px;}
 
 /* contact */
@@ -391,7 +386,7 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
 .contact-links{display:flex;flex-direction:column;gap:12px;}
 .contact-link{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 18px;min-width:0;overflow-wrap:anywhere;transition:border-color .3s,transform .35s var(--ease),background .3s;}
 .contact-link:hover{border-color:var(--purple);transform:translateX(5px);background:rgba(59,125,255,0.06);}
-.contact-link .lbl{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;width:60px;flex-shrink:0;}
+.contact-link .lbl{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;width:60px;flex-shrink:0;}
 
 /* footer + animated waves */
 footer{position:relative;padding-top:60px;z-index:1;}
@@ -402,7 +397,7 @@ footer{position:relative;padding-top:60px;z-index:1;}
 .footer-inner{background:#030812;padding:30px 0 34px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;}
 .back-top{width:52px;height:52px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease),border-color .3s,background .3s;}
 .back-top:hover{transform:translateY(-6px);border-color:var(--cyan);background:rgba(125,184,255,0.08);}
-.footer-note{font-family:var(--mono);font-size:11.5px;color:var(--muted);}
+.footer-note{font-family:var(--mono);font-size:12px;color:var(--muted);}
 
 /* ═════════ RESPONSIVE ═════════ */
 @media(max-width:1000px){ .depth-gauge{display:none;} }
@@ -438,9 +433,6 @@ footer{position:relative;padding-top:60px;z-index:1;}
   .id-stat b{font-size:20px;}
   .reveal[data-reveal="left"]:not(.in){transform:translateX(-24px);}
   .reveal[data-reveal="right"]:not(.in){transform:translateX(24px);}
-  .stats-row{grid-template-columns:1fr 1fr;gap:12px;}
-  .stat-card{padding:18px 12px;}
-  .stat-num{font-size:26px;}
   .skill-detail{display:block;}
   .planet-tip{display:none;}
 
@@ -481,8 +473,8 @@ footer{position:relative;padding-top:60px;z-index:1;}
 
 /* touch: no sticky hover, give press feedback instead */
 @media(hover:none){
-  .stat-card:hover,.contact-link:hover,.social-ic:hover,.back-top:hover{transform:none;}
-  .stat-card:active,.contact-link:active{transform:scale(0.98);}
+  .contact-link:hover,.social-ic:hover,.back-top:hover{transform:none;}
+  .contact-link:active{transform:scale(0.98);}
   .id-card{transform:none!important;}
 }
 
@@ -580,10 +572,10 @@ footer{position:relative;padding-top:60px;z-index:1;}
       <div class="id-name">Ahmed Elsherbiny</div>
       <div class="id-role">Full-Stack .NET Developer · ASP.NET Core &amp; Angular</div>
       <div class="id-stats">
-        <div class="id-stat"><b><span data-count="120">120</span>ms</b><span>optimized API response</span></div>
-        <div class="id-stat"><b><span data-count="35">35</span>%</b><span>faster query performance</span></div>
-        <div class="id-stat"><b><span data-count="50">50</span>+</b><span>concurrent real-time users</span></div>
-        <div class="id-stat"><b><span data-count="5">5</span></b><span>backend projects shipped</span></div>
+        <div class="id-stat"><b><span data-count="106">106</span></b><span>REST endpoints</span></div>
+        <div class="id-stat"><b><span data-count="36">36</span></b><span>API controllers</span></div>
+        <div class="id-stat"><b><span data-count="57">57</span></b><span>xUnit tests</span></div>
+        <div class="id-stat"><b><span data-count="6">6</span></b><span>projects on GitHub</span></div>
       </div>
       <div class="title-block">
         <span>DWG NO. AE&#8209;2026&#8209;BACKEND</span><span>SCALE 1:1</span><span>REV A</span>
@@ -613,15 +605,9 @@ footer{position:relative;padding-top:60px;z-index:1;}
         <p>I graduated with a B.Sc. in Computer Science from Al Fayoum University, and sharpened my foundations
           through an intensive .NET training program at ITI covering C#, SQL Server, LINQ, Entity Framework, and
           ASP.NET MVC. Since then I've been building real production-shaped systems: transactional e-commerce APIs,
-          real-time messaging at scale, and CQRS-driven data layers with MediatR, AutoMapper, and FluentValidation.</p>
+          real-time messaging with SignalR, and CQRS-driven data layers with MediatR, AutoMapper, and FluentValidation.</p>
         <p><em>Currently building:</em> SmartFlow — a business management and inventory system on ASP.NET Core 10
           and Angular, with CQRS, permission-based auth, and stock rules modelled as real domain logic.</p>
-        <div class="stats-row">
-          <div class="stat-card"><div class="stat-num" data-count="800">800</div><div class="stat-lbl">ms → 120ms response time</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="35">35</div><div class="stat-lbl">% faster queries</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="50">50</div><div class="stat-lbl">+ concurrent users</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="10000">10,000</div><div class="stat-lbl">+ messages per chat</div></div>
-        </div>
       </div>
     </div>
   </div>
@@ -1048,7 +1034,7 @@ function buildDots(container, count, stage, label) {
 
 /* ───────── projects ───────── */
 const projects = [
-  { slug:'smartflow', name:'SmartFlow', metric:'In development · 18 controllers',
+  { slug:'smartflow', name:'SmartFlow', metric:'18 controllers · 34 tests',
     desc:'Business management and inventory system: products, stock, purchasing, sales, and invoicing.',
     points:['Clean Architecture across Domain, Application, Infrastructure, and API on ASP.NET Core 10, with one MediatR handler per use case.',
       'Stock is real domain logic: available = quantity − reserved, a sales order reserves stock and returns 409 when it is short, and every movement writes an immutable stock transaction.',
@@ -1056,41 +1042,42 @@ const projects = [
       'SignalR notifications, Hangfire jobs for low-stock digests, Redis caching that falls back to in-memory, and 34 xUnit tests across the domain, application, and API layers.',
       'Angular 22 front end with permission-guarded lazy routes over the same API.'],
     tags:['ASP.NET Core','Angular','EF Core','SignalR','Redis'], url:null, privateNote:'In development · private repository' },
-  { slug:'e-commerce-web-api', name:'E-Commerce Web API', metric:'800ms → 120ms',
-    desc:'Transactional REST API for products, orders, payments, and users.',
-    points:['RESTful APIs for products, categories, orders, payments, and users with full transaction handling.',
-      'JWT authentication with refresh token rotation and role-based authorization (Admin, Vendor, Customer).',
-      'Clean Architecture, Repository Pattern, and Unit of Work for maintainable, testable code.',
-      'Query optimization cut average response time from 800ms to 120ms via LINQ tuning and indexing.'],
-    tags:['ASP.NET Core','EF Core','JWT','SQL Server'], url:'https://github.com/ahmedaly14/E-commerce' },
-  { slug:'real-time-chat-application', name:'Real-Time Chat App', metric:'50+ concurrent users',
+  { slug:'e-commerce-web-api', name:'E-Commerce Web API', metric:'5 endpoints · 7 entities',
+    desc:'Product catalog API on a repository and service split, with carts and orders modelled in EF Core.',
+    points:['Product catalog with full CRUD — five endpoints on one controller, from GET by id through PUT and DELETE.',
+      'Everything sits behind an interface: a generic repository, a product repository on top of it, and a service layer the controller talks to.',
+      'EF Core Code First with seven entities — users, categories, products, carts, cart items, orders, and order items — plus AutoMapper profiles and FluentValidation on the create request.',
+      'Carts and orders are already modelled in the schema, ready for the next set of endpoints.'],
+    tags:['ASP.NET Core','EF Core','AutoMapper','FluentValidation'], url:'https://github.com/ahmedaly14/E-commerce' },
+  { slug:'real-time-chat-application', name:'Real-Time Chat App', metric:'11 hub methods · 7 endpoints',
     desc:'Blazor chat application with live messaging over SignalR.',
-    points:['Real-time messaging supporting 50+ concurrent users using SignalR and WebSockets.',
-      'Presence detection, typing indicators, and read receipts.',
-      'Paginated message storage supporting 10,000+ messages per conversation.'],
+    points:['SignalR hub with eleven client-callable methods: private and group messaging, group create, join and leave, history, online users, and typing indicators.',
+      'Group membership is checked on the server — a message to a group the caller does not belong to is rejected.',
+      'Blazor Server UI on the same hub, with presence, message history, and typing state held in an in-memory store.',
+      'Seven REST endpoints expose the same state for online users, groups, and message history.'],
     tags:['SignalR','Blazor','ASP.NET Core'], url:'https://github.com/ahmedaly14/MultiChat' },
-  { slug:'movies-database-rating-api', name:'MoviesAPI', metric:'35% faster queries',
+  { slug:'movies-database-rating-api', name:'MoviesAPI', metric:'55 endpoints · 23 tests',
     desc:'Movies, TV shows and people catalog with reviews, watchlists, and JWT auth.',
     points:['Clean Architecture with CQRS: one handler per use case, with validation and caching as MediatR pipeline behaviours rather than copy-paste.',
-      'Catalog for movies and TV shows — filtering, pagination, trending and top-rated lists, seasons and episodes — plus cast and crew with their filmography.',
-      'Reviews with moderation rules, and per-user watchlists, favorites and watch history scoped to the authenticated user.',
-      'LINQ queries tuned with lazy and eager loading — 35% faster across 50,000+ records.'],
+      'Nine controllers and 55 endpoints across movies, TV shows, people, reviews, search, and per-user lists.',
+      'Reviews with moderation rules — only the author, an admin, or a moderator can edit or delete — plus watchlists, favorites and watch history scoped to the authenticated user.',
+      'JWT access tokens with rotating refresh tokens and role-based policies, and 23 xUnit test cases over the validators, a query handler, and the movie endpoints end to end.'],
     tags:['ASP.NET Core','CQRS','EF Core','JWT'], url:'https://github.com/ahmedaly14/MoviesAPI' },
-  { slug:'taskflow', name:'TaskFlow', metric:'4-layer architecture',
+  { slug:'taskflow', name:'TaskFlow', metric:'26 endpoints · 4 projects',
     desc:'Full-stack task management system with real-time notifications.',
     points:['Split into Core, Infrastructure, API, and Web projects — a clean separation with no cross-layer dependencies.',
       'ASP.NET Core Web API paired with a SignalR hub for live, real-time task notifications.',
       'ASP.NET Core Identity plus JWT for authentication, with a Razor-based MVC frontend consuming the API.',
       'EF Core against SQL Server, with in-memory caching and Swagger for API documentation.'],
     tags:['ASP.NET Core','SignalR','EF Core','Identity'], url:'https://github.com/ahmedaly14/TaskManagement' },
-  { slug:'jwt-auth-api', name:'JWT Auth API', metric:'Reusable auth template',
+  { slug:'jwt-auth-api', name:'JWT Auth API', metric:'13 endpoints · 2 controllers',
     desc:'A production-ready authentication template for new ASP.NET Core APIs.',
     points:['JWT authentication with refresh tokens, built as a drop-in template for new ASP.NET Core 8 projects.',
       'Role-based authorization plus email confirmation and Google OAuth as an alternate login path.',
       'Built-in rate limiting to protect auth endpoints from abuse.',
       'Structured logging via Serilog for real visibility into what the auth flow is doing in production.'],
     tags:['ASP.NET Core','JWT','OAuth','Serilog'], url:'https://github.com/ahmedaly14/JwtAuthApi' },
-  { slug:'gym-management-system', name:'Gym Management System', metric:'6 modules',
+  { slug:'gym-management-system', name:'Gym Management System', metric:'Client project',
     desc:'Desktop client project for managing a full gym operation end-to-end.',
     points:['WPF desktop app (.NET 8) covering Dashboard, Members, Plans, Subscriptions, Payments, and Attendance.',
       'MVVM with Unit of Work over EF Core Code First for a clean, testable data layer.',
