@@ -1038,14 +1038,15 @@ function buildDots(container, count, stage, label) {
 
 /* ───────── projects ───────── */
 const projects = [
-  { slug:'smartflow', name:'SmartFlow', metric:'18 controllers · 34 tests',
+  { slug:'smartflow', name:'SmartFlow', metric:'In development · 18 controllers',
     desc:'Business management and inventory system: products, stock, purchasing, sales, and invoicing.',
     points:['Clean Architecture across Domain, Application, Infrastructure, and API on ASP.NET Core 10, with one MediatR handler per use case.',
       'Stock is real domain logic: available = quantity − reserved, a sales order reserves stock and returns 409 when it is short, and every movement writes an immutable stock transaction.',
       'Short-lived JWT access tokens with SHA-256-hashed rotating refresh tokens — reusing an old one revokes every session — plus permission-based authorization carried in the token and a default-deny fallback policy.',
       'SignalR notifications, Hangfire jobs for low-stock digests, Redis caching that falls back to in-memory, and 34 xUnit tests across the domain, application, and API layers.',
       'Angular 22 front end with permission-guarded lazy routes over the same API.'],
-    tags:['ASP.NET Core','Angular','EF Core','SignalR','Redis'], url:null, privateNote:'In development · private repository' },
+    tags:['ASP.NET Core','Angular','EF Core','SignalR','Redis'],
+    demo:'https://smartflow-3p3s.onrender.com', url:'https://github.com/ahmedaly14/SmartFlow' },
   { slug:'e-commerce-web-api', name:'E-Commerce Web API', metric:'5 endpoints · 7 entities',
     desc:'Product catalog API on a repository and service split, with carts and orders modelled in EF Core.',
     points:['Product catalog with full CRUD — five endpoints on one controller, from GET by id through PUT and DELETE.',
@@ -1133,8 +1134,10 @@ const modalBg = $('#modalBg'), modalBody = $('#modalBody');
 let lastFocus = null;
 function openModal(p) {
   lastFocus = document.activeElement;
+  const demoBtn = p.demo
+    ? `<a class="btn btn-primary" href="${p.demo}" target="_blank" rel="noopener">Live demo</a>` : '';
   const codeBtn = p.url
-    ? `<a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">View on GitHub</a>`
+    ? `<a class="btn ${p.demo ? 'btn-ghost' : 'btn-primary'}" href="${p.url}" target="_blank" rel="noopener">View on GitHub</a>`
     : `<span class="proj-metric" style="display:inline-flex;align-items:center;margin:0;">${p.privateNote || 'Client project · code kept private'}</span>`;
   modalBody.innerHTML = `
     <button class="modal-close" data-close aria-label="Close">✕</button>
@@ -1142,7 +1145,7 @@ function openModal(p) {
     <div class="proj-metric" style="--i:1">${p.metric}</div>
     <ul>${p.points.map((pt, i) => `<li style="--i:${i + 2}">${pt}</li>`).join('')}</ul>
     <div class="tags">${p.tags.map((t, i) => `<span style="--i:${i + 3}">${t}</span>`).join('')}</div>
-    <div class="modal-cta" style="--i:6">${codeBtn}<a class="btn btn-ghost" href="#contact" data-close>Discuss this project</a></div>`;
+    <div class="modal-cta" style="--i:6">${demoBtn}${codeBtn}<a class="btn btn-ghost" href="#contact" data-close>Discuss this project</a></div>`;
   modalBg.classList.add('show'); document.body.classList.add('modal-open'); setPause('modal', true);
   $('.modal-close', modalBody).focus();
 }
