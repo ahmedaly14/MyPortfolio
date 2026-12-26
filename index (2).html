@@ -73,13 +73,17 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
 .reg-mark.bl{bottom:18px;left:18px;border-bottom:1px solid var(--cyan);border-left:1px solid var(--cyan);}
 .reg-mark.br{bottom:18px;right:18px;border-bottom:1px solid var(--cyan);border-right:1px solid var(--cyan);}
 
-.depth-gauge{position:fixed;left:22px;top:50%;transform:translateY(-50%);height:64vh;width:60px;z-index:15;pointer-events:none;}
+.depth-gauge{position:fixed;left:22px;top:50%;transform:translateY(-50%);height:64vh;width:60px;z-index:15;pointer-events:none;opacity:0.75;}
 .depth-gauge .rail{position:absolute;left:6px;top:0;bottom:0;width:1px;background:linear-gradient(var(--cyan),transparent 95%);opacity:0.35;}
-.depth-tick{position:absolute;left:0;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.04em;white-space:nowrap;}
-.depth-tick::before{content:'';width:6px;height:1px;background:var(--cyan);opacity:0.5;}
+.depth-tick{position:absolute;left:0;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:0;color:var(--muted);letter-spacing:0.04em;white-space:nowrap;}
+/* labels only where the left gutter is wide enough to hold them clear of the content column */
+@media(min-width:1400px){ .depth-tick{font-size:9px;} }
+.depth-tick::before{content:'';width:6px;height:1px;background:var(--cyan);opacity:0.35;}
 .depth-marker{position:absolute;left:2px;width:9px;height:9px;border-radius:50%;background:var(--cyan);
   box-shadow:0 0 12px var(--cyan),0 0 24px rgba(80,150,255,0.6);transition:top .1s linear;}
-.depth-readout{position:absolute;left:16px;top:-8px;font-family:var(--mono);font-size:10px;color:var(--cyan);white-space:nowrap;}
+.depth-readout{position:absolute;left:16px;top:-8px;font-family:var(--mono);font-size:10px;color:var(--cyan);white-space:nowrap;opacity:0.8;}
+/* below the label breakpoint the gauge keeps only its rail, dashes and marker dot */
+@media(max-width:1399px){ .depth-readout{display:none;} }
 
 .progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--grad);z-index:200;transform:scaleX(0);transform-origin:0 50%;}
 
@@ -234,7 +238,7 @@ h1.title{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.8vw,6
 .reveal.done{transition-delay:0ms!important;}
 
 /* about */
-.about-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:60px;align-items:center;}
+.about-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:60px;align-items:start;}
 .about-visual{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:30px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;}
 .about-visual::after{content:'';position:absolute;left:0;right:0;top:-40%;height:40%;pointer-events:none;background:linear-gradient(transparent,rgba(125,184,255,0.08),transparent);animation:scanline 6s linear infinite;}
 @keyframes scanline{to{top:120%;}}
@@ -400,7 +404,7 @@ footer{position:relative;padding-top:60px;z-index:1;}
 .footer-note{font-family:var(--mono);font-size:12px;color:var(--muted);}
 
 /* ═════════ RESPONSIVE ═════════ */
-@media(max-width:1000px){ .depth-gauge{display:none;} }
+@media(max-width:1239px){ .depth-gauge{display:none;} }
 
 @media(max-width:900px){
   .hero-inner{grid-template-columns:1fr;gap:38px;}
