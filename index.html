@@ -580,10 +580,10 @@ footer{position:relative;padding-top:60px;z-index:1;}
       <div class="id-name">Ahmed Elsherbiny</div>
       <div class="id-role">Full-Stack .NET Developer · ASP.NET Core &amp; Angular</div>
       <div class="id-stats">
-        <div class="id-stat"><b><span data-count="120" data-delay="1900">0</span>ms</b><span>optimized API response</span></div>
-        <div class="id-stat"><b><span data-count="35" data-delay="2000">0</span>%</b><span>faster query performance</span></div>
-        <div class="id-stat"><b><span data-count="50" data-delay="2100">0</span>+</b><span>concurrent real-time users</span></div>
-        <div class="id-stat"><b><span data-count="5" data-delay="2200">0</span></b><span>backend projects shipped</span></div>
+        <div class="id-stat"><b><span data-count="120">120</span>ms</b><span>optimized API response</span></div>
+        <div class="id-stat"><b><span data-count="35">35</span>%</b><span>faster query performance</span></div>
+        <div class="id-stat"><b><span data-count="50">50</span>+</b><span>concurrent real-time users</span></div>
+        <div class="id-stat"><b><span data-count="5">5</span></b><span>backend projects shipped</span></div>
       </div>
       <div class="title-block">
         <span>DWG NO. AE&#8209;2026&#8209;BACKEND</span><span>SCALE 1:1</span><span>REV A</span>
@@ -614,13 +614,13 @@ footer{position:relative;padding-top:60px;z-index:1;}
           through an intensive .NET training program at ITI covering C#, SQL Server, LINQ, Entity Framework, and
           ASP.NET MVC. Since then I've been building real production-shaped systems: transactional e-commerce APIs,
           real-time messaging at scale, and CQRS-driven data layers with MediatR, AutoMapper, and FluentValidation.</p>
-        <p><em>Currently building:</em> a full Clean Architecture Windows desktop app for time management,
-          using MediatR/CQRS, EF Core, and CommunityToolkit.Mvvm — my deepest architectural project yet.</p>
+        <p><em>Currently building:</em> SmartFlow — a business management and inventory system on ASP.NET Core 10
+          and Angular, with CQRS, permission-based auth, and stock rules modelled as real domain logic.</p>
         <div class="stats-row">
-          <div class="stat-card"><div class="stat-num" data-count="800">0</div><div class="stat-lbl">ms → 120ms response time</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="35">0</div><div class="stat-lbl">% faster queries</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="50">0</div><div class="stat-lbl">+ concurrent users</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="10000">0</div><div class="stat-lbl">+ messages per chat</div></div>
+          <div class="stat-card"><div class="stat-num" data-count="800">800</div><div class="stat-lbl">ms → 120ms response time</div></div>
+          <div class="stat-card"><div class="stat-num" data-count="35">35</div><div class="stat-lbl">% faster queries</div></div>
+          <div class="stat-card"><div class="stat-num" data-count="50">50</div><div class="stat-lbl">+ concurrent users</div></div>
+          <div class="stat-card"><div class="stat-num" data-count="10000">10,000</div><div class="stat-lbl">+ messages per chat</div></div>
         </div>
       </div>
     </div>
@@ -674,15 +674,15 @@ footer{position:relative;padding-top:60px;z-index:1;}
       </div>
       <div class="tl-item reveal" data-reveal="left">
         <div class="tl-dot"></div>
-        <div class="tl-date">2023 — 2025</div>
-        <div class="tl-title">Shipped three production-shaped APIs</div>
-        <div class="tl-desc">E-commerce, real-time chat, and a movies/ratings platform — each one an excuse to push Clean Architecture and query performance further.</div>
+        <div class="tl-date">2023 — 2026</div>
+        <div class="tl-title">Shipped five production-shaped APIs</div>
+        <div class="tl-desc">E-commerce, real-time chat, movies and ratings, task management, and a reusable JWT auth template — each one an excuse to push Clean Architecture and query performance further.</div>
       </div>
       <div class="tl-item reveal" data-reveal="left">
         <div class="tl-dot"></div>
         <div class="tl-date">Now</div>
-        <div class="tl-title">Building a full desktop Clean Architecture app</div>
-        <div class="tl-desc">A WPF time-management system with MediatR/CQRS, EF Core, and LiveCharts2 — my most architecturally ambitious project yet.</div>
+        <div class="tl-title">Building SmartFlow, an inventory and sales system</div>
+        <div class="tl-desc">ASP.NET Core 10 with CQRS, EF Core, Redis, SignalR and Hangfire on the backend, Angular 22 on the front — my most architecturally ambitious project yet.</div>
       </div>
     </div>
 
@@ -1048,6 +1048,14 @@ function buildDots(container, count, stage, label) {
 
 /* ───────── projects ───────── */
 const projects = [
+  { slug:'smartflow', name:'SmartFlow', metric:'In development · 18 controllers',
+    desc:'Business management and inventory system: products, stock, purchasing, sales, and invoicing.',
+    points:['Clean Architecture across Domain, Application, Infrastructure, and API on ASP.NET Core 10, with one MediatR handler per use case.',
+      'Stock is real domain logic: available = quantity − reserved, a sales order reserves stock and returns 409 when it is short, and every movement writes an immutable stock transaction.',
+      'Short-lived JWT access tokens with SHA-256-hashed rotating refresh tokens — reusing an old one revokes every session — plus permission-based authorization carried in the token and a default-deny fallback policy.',
+      'SignalR notifications, Hangfire jobs for low-stock digests, Redis caching that falls back to in-memory, and 34 xUnit tests across the domain, application, and API layers.',
+      'Angular 22 front end with permission-guarded lazy routes over the same API.'],
+    tags:['ASP.NET Core','Angular','EF Core','SignalR','Redis'], url:null, privateNote:'In development · private repository' },
   { slug:'e-commerce-web-api', name:'E-Commerce Web API', metric:'800ms → 120ms',
     desc:'Transactional REST API for products, orders, payments, and users.',
     points:['RESTful APIs for products, categories, orders, payments, and users with full transaction handling.',
@@ -1056,16 +1064,18 @@ const projects = [
       'Query optimization cut average response time from 800ms to 120ms via LINQ tuning and indexing.'],
     tags:['ASP.NET Core','EF Core','JWT','SQL Server'], url:'https://github.com/ahmedaly14/E-commerce' },
   { slug:'real-time-chat-application', name:'Real-Time Chat App', metric:'50+ concurrent users',
-    desc:'Live messaging system built on SignalR and WebSockets.',
+    desc:'Blazor chat application with live messaging over SignalR.',
     points:['Real-time messaging supporting 50+ concurrent users using SignalR and WebSockets.',
       'Presence detection, typing indicators, and read receipts.',
       'Paginated message storage supporting 10,000+ messages per conversation.'],
-    tags:['SignalR','WebSockets','ASP.NET Core'], url:'https://github.com/ahmedaly14/MultiChat' },
-  { slug:'movies-database-rating-api', name:'Movies &amp; Ratings API', metric:'35% faster queries',
-    desc:'Filterable movie catalog API with ratings and reviews.',
-    points:['RESTful APIs for movie management, ratings, and reviews with full CRUD and complex filtering.',
-      'LINQ queries optimized with lazy/eager loading — 35% faster across 50,000+ records.'],
-    tags:['ASP.NET Core','LINQ','EF Core'], url:'https://github.com/ahmedaly14/MoviesAPI' },
+    tags:['SignalR','Blazor','ASP.NET Core'], url:'https://github.com/ahmedaly14/MultiChat' },
+  { slug:'movies-database-rating-api', name:'MoviesAPI', metric:'35% faster queries',
+    desc:'Movies, TV shows and people catalog with reviews, watchlists, and JWT auth.',
+    points:['Clean Architecture with CQRS: one handler per use case, with validation and caching as MediatR pipeline behaviours rather than copy-paste.',
+      'Catalog for movies and TV shows — filtering, pagination, trending and top-rated lists, seasons and episodes — plus cast and crew with their filmography.',
+      'Reviews with moderation rules, and per-user watchlists, favorites and watch history scoped to the authenticated user.',
+      'LINQ queries tuned with lazy and eager loading — 35% faster across 50,000+ records.'],
+    tags:['ASP.NET Core','CQRS','EF Core','JWT'], url:'https://github.com/ahmedaly14/MoviesAPI' },
   { slug:'taskflow', name:'TaskFlow', metric:'4-layer architecture',
     desc:'Full-stack task management system with real-time notifications.',
     points:['Split into Core, Infrastructure, API, and Web projects — a clean separation with no cross-layer dependencies.',
@@ -1134,7 +1144,7 @@ function openModal(p) {
   lastFocus = document.activeElement;
   const codeBtn = p.url
     ? `<a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">View on GitHub</a>`
-    : `<span class="proj-metric" style="display:inline-flex;align-items:center;margin:0;">Client project · code kept private</span>`;
+    : `<span class="proj-metric" style="display:inline-flex;align-items:center;margin:0;">${p.privateNote || 'Client project · code kept private'}</span>`;
   modalBody.innerHTML = `
     <button class="modal-close" data-close aria-label="Close">✕</button>
     <h3 style="--i:0">${p.name}</h3>
