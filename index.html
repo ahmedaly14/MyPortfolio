@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#04070d">
 <title>Ahmed Elsherbiny — Full-Stack .NET Developer</title>
-<meta name="description" content="Ahmed Elsherbiny — Full-Stack .NET Developer building APIs, real-time systems and Angular front ends with ASP.NET Core, Clean Architecture and CQRS.">
+<meta name="description" content="Ahmed Elsherbiny — Full-Stack .NET Developer building and shipping APIs, real-time systems and Angular front ends with ASP.NET Core, Clean Architecture and CQRS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -553,7 +553,7 @@ footer{position:relative;padding-top:60px;z-index:1;}
       <h1 class="title" id="heroTitle">Systems that stay<br>calm under <span class="grad">load.</span></h1>
       <div class="typing-line intro" style="--d:.55s"><span id="typingText"></span><span class="caret"></span></div>
       <p class="lede intro" style="--d:.65s">I design and ship full-stack systems — APIs, real-time services, and Angular front ends,
-        wired together with Clean Architecture and CQRS in ASP.NET Core &amp; C# — built to hold up when traffic, teams, and time all scale up.</p>
+        wired together with Clean Architecture and CQRS in ASP.NET Core &amp; C# — and they are running in production, not just on my machine.</p>
       <div class="cta-row intro" style="--d:.75s">
         <a class="btn btn-primary magnetic" href="#projects">View my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost magnetic" href="#contact">Get in touch</a>
@@ -576,10 +576,10 @@ footer{position:relative;padding-top:60px;z-index:1;}
       <div class="id-name">Ahmed Elsherbiny</div>
       <div class="id-role">Full-Stack .NET Developer · ASP.NET Core &amp; Angular</div>
       <div class="id-stats">
-        <div class="id-stat"><b><span data-count="106">106</span></b><span>REST endpoints</span></div>
-        <div class="id-stat"><b><span data-count="36">36</span></b><span>API controllers</span></div>
-        <div class="id-stat"><b><span data-count="57">57</span></b><span>xUnit tests</span></div>
-        <div class="id-stat"><b><span data-count="6">6</span></b><span>projects on GitHub</span></div>
+        <div class="id-stat"><b><span data-count="201">201</span></b><span>REST endpoints</span></div>
+        <div class="id-stat"><b><span data-count="49">49</span></b><span>API controllers</span></div>
+        <div class="id-stat"><b><span data-count="89">89</span></b><span>xUnit tests</span></div>
+        <div class="id-stat"><b><span data-count="4">4</span></b><span>apps running live</span></div>
       </div>
       <div class="title-block">
         <span>DWG NO. AE&#8209;2026&#8209;BACKEND</span><span>SCALE 1:1</span><span>REV A</span>
@@ -610,8 +610,11 @@ footer{position:relative;padding-top:60px;z-index:1;}
           through an intensive .NET training program at ITI covering C#, SQL Server, LINQ, Entity Framework, and
           ASP.NET MVC. Since then I've been building real production-shaped systems: transactional e-commerce APIs,
           real-time messaging with SignalR, and CQRS-driven data layers with MediatR, AutoMapper, and FluentValidation.</p>
-        <p><em>Currently building:</em> SmartFlow — a business management and inventory system on ASP.NET Core 10
-          and Angular, with CQRS, permission-based auth, and stock rules modelled as real domain logic.</p>
+        <p>Most recently I built <strong>Kashkool</strong>, an Arabic RTL app for private tutors — attendance, monthly
+          fees with WhatsApp reminders, grades, and a no-login link parents can open — and <strong>Hawash Doors</strong>,
+          an e-commerce site for a doors showroom, both shipped and running live. SmartFlow, a business management and
+          inventory system on ASP.NET Core 10 and Angular, is in development with CQRS, permission-based auth, and stock
+          rules modelled as real domain logic.</p>
       </div>
     </div>
   </div>
@@ -1038,15 +1041,33 @@ function buildDots(container, count, stage, label) {
 
 /* ───────── projects ───────── */
 const projects = [
+  { slug:'kashkool', name:'Kashkool', metric:'Live · 30 endpoints · 32 tests',
+    desc:'Arabic RTL app for private tutors: attendance, monthly fees with WhatsApp reminders, groups, grades and a parent link.',
+    points:['Clean Architecture across Domain, Application, Infrastructure and API, with one MediatR handler per use case and FluentValidation on every command.',
+      'Attendance is one tap per student, and the month view shows who paid and who still owes — the WhatsApp button builds the reminder message for the parent.',
+      'Every student gets a long random parent link that opens with no login and shows attendance, grades and what is owed, read-only.',
+      'Monthly Arabic PDF reports per student and per group, plus late and make-up session tracking.',
+      'JWT with rotating refresh tokens and PBKDF2 password hashing on EF Core, and an Angular 18 standalone-component client built mobile-first and fully RTL.'],
+    tags:['ASP.NET Core 8','Angular 18','EF Core','JWT','MediatR'],
+    demo:'https://kashkool-kthz.onrender.com', url:'https://github.com/ahmedaly14/kashkool' },
   { slug:'smartflow', name:'SmartFlow', metric:'In development · 18 controllers',
     desc:'Business management and inventory system: products, stock, purchasing, sales, and invoicing.',
     points:['Clean Architecture across Domain, Application, Infrastructure, and API on ASP.NET Core 10, with one MediatR handler per use case.',
       'Stock is real domain logic: available = quantity − reserved, a sales order reserves stock and returns 409 when it is short, and every movement writes an immutable stock transaction.',
       'Short-lived JWT access tokens with SHA-256-hashed rotating refresh tokens — reusing an old one revokes every session — plus permission-based authorization carried in the token and a default-deny fallback policy.',
       'SignalR notifications, Hangfire jobs for low-stock digests, Redis caching that falls back to in-memory, and 34 xUnit tests across the domain, application, and API layers.',
-      'Angular 22 front end with permission-guarded lazy routes over the same API.'],
+      'Angular front end with permission-guarded lazy routes over the same API.'],
     tags:['ASP.NET Core','Angular','EF Core','SignalR','Redis'],
     demo:'https://smartflow-3p3s.onrender.com', url:'https://github.com/ahmedaly14/SmartFlow' },
+  { slug:'hawash-doors', name:'Hawash Doors', metric:'Client project · live',
+    desc:'Site for a doors showroom in Qotour: an Arabic catalog of doors and finishes, with an admin dashboard behind it.',
+    points:['Arabic RTL storefront in Angular on an ASP.NET Core API over SQL Server, deployed to MonsterASP.',
+      'Catalog of armored, wooden and Turkish doors plus frames, door faces and wire doors, with search, category filters and price on request.',
+      'Gallery, showroom story and contact built around WhatsApp and phone, where the showroom already answers customers.',
+      'Admin dashboard behind a login for products, images and the gallery, so the showroom keeps its own photos current.',
+      'Client project — the repository stays private, the live site is public.'],
+    tags:['Angular','ASP.NET Core','SQL Server','MonsterASP'],
+    demo:'https://hawashdoors.runasp.net', url:null, client:true },
   { slug:'e-commerce-web-api', name:'E-Commerce Web API', metric:'5 endpoints · 7 entities',
     desc:'Product catalog API on a repository and service split, with carts and orders modelled in EF Core.',
     points:['Product catalog with full CRUD — five endpoints on one controller, from GET by id through PUT and DELETE.',
@@ -1061,13 +1082,15 @@ const projects = [
       'Blazor Server UI on the same hub, with presence, message history, and typing state held in an in-memory store.',
       'Seven REST endpoints expose the same state for online users, groups, and message history.'],
     tags:['SignalR','Blazor','ASP.NET Core'], url:'https://github.com/ahmedaly14/MultiChat' },
-  { slug:'movies-database-rating-api', name:'MoviesAPI', metric:'55 endpoints · 23 tests',
+  { slug:'movies-database-rating-api', name:'MoviesAPI', metric:'55 endpoints · 23 tests · live',
     desc:'Movies, TV shows and people catalog with reviews, watchlists, and JWT auth.',
     points:['Clean Architecture with CQRS: one handler per use case, with validation and caching as MediatR pipeline behaviours rather than copy-paste.',
       'Nine controllers and 55 endpoints across movies, TV shows, people, reviews, search, and per-user lists.',
       'Reviews with moderation rules — only the author, an admin, or a moderator can edit or delete — plus watchlists, favorites and watch history scoped to the authenticated user.',
-      'JWT access tokens with rotating refresh tokens and role-based policies, and 23 xUnit test cases over the validators, a query handler, and the movie endpoints end to end.'],
-    tags:['ASP.NET Core','CQRS','EF Core','JWT'], url:'https://github.com/ahmedaly14/MoviesAPI' },
+      'JWT access tokens with rotating refresh tokens and role-based policies, and 23 xUnit test cases over the validators, a query handler, and the movie endpoints end to end.',
+      'Swagger UI on the live deployment, with Docker and a GitHub Actions pipeline building the solution on every push.'],
+    tags:['ASP.NET Core','CQRS','EF Core','JWT','Docker'],
+    demo:'https://moviesapi-7856.onrender.com/swagger', url:'https://github.com/ahmedaly14/MoviesAPI' },
   { slug:'taskflow', name:'TaskFlow', metric:'26 endpoints · 4 projects',
     desc:'Full-stack task management system with real-time notifications.',
     points:['Split into Core, Infrastructure, API, and Web projects — a clean separation with no cross-layer dependencies.',
